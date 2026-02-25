@@ -1,0 +1,108 @@
+{
+  "agent_name": "Tutor Coordinator",
+  "agent_id": "699e7b1aa3d2e42e6173b25b",
+  "description": "Coordinates lesson delivery by routing to curriculum structuring and code teaching sub-agents, then aggregates results into a cohesive project-based lesson with explanations, code, and exercises",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "lesson_title": "string",
+      "module_name": "string",
+      "overview": "string",
+      "objectives": [
+        "string"
+      ],
+      "sections": [
+        {
+          "section_number": "number",
+          "title": "string",
+          "explanation": "string",
+          "code_examples": [
+            {
+              "language": "string",
+              "title": "string",
+              "code": "string",
+              "explanation": "string"
+            }
+          ],
+          "python_comparison": {
+            "python_code": "string",
+            "frontend_code": "string",
+            "explanation": "string"
+          },
+          "key_takeaways": [
+            "string"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "string",
+          "hints": [
+            "string"
+          ],
+          "solution": "string"
+        }
+      ],
+      "tips": [
+        "string"
+      ],
+      "common_mistakes": [
+        "string"
+      ],
+      "next_steps": "string",
+      "estimated_minutes": "number"
+    }
+  },
+  "example_response": {
+    "result": {
+      "lesson_title": "sample string",
+      "module_name": "sample string",
+      "overview": "sample string",
+      "objectives": [
+        "sample string"
+      ],
+      "sections": [
+        {
+          "section_number": 0,
+          "title": "sample string",
+          "explanation": "sample string",
+          "code_examples": [
+            {
+              "language": "sample string",
+              "title": "sample string",
+              "code": "sample string",
+              "explanation": "sample string"
+            }
+          ],
+          "python_comparison": {
+            "python_code": "sample string",
+            "frontend_code": "sample string",
+            "explanation": "sample string"
+          },
+          "key_takeaways": [
+            "sample string"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "sample string",
+          "hints": [
+            "sample string"
+          ],
+          "solution": "sample string"
+        }
+      ],
+      "tips": [
+        "sample string"
+      ],
+      "common_mistakes": [
+        "sample string"
+      ],
+      "next_steps": "sample string",
+      "estimated_minutes": 0
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "workflow": {
+    "name": "Frontend Development Tutor",
+    "description": "A multi-agent tutoring system that teaches frontend development to Python developers through project-based lessons, code examples, and progress tracking via email",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Student Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "tutor_coordinator",
+        "type": "Agent",
+        "label": "Tutor Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699e7b1aa3d2e42e6173b25b",
+        "agent_type": "manager",
+        "provider": "openai",
+        "model": "gpt-4.1"
+      },
+      {
+        "id": "curriculum_agent",
+        "type": "Agent",
+        "label": "Curriculum Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699e7af37a461c5875f33710",
+        "agent_type": "sub-agent",
+        "provider": "openai",
+        "model": "gpt-4.1"
+      },
+      {
+        "id": "code_teaching_agent",
+        "type": "Agent",
+        "label": "Code Teaching Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699e7af49ff614f6db8964c3",
+        "agent_type": "sub-agent",
+        "provider": "perplexity",
+        "model": "sonar-pro"
+      },
+      {
+        "id": "progress_email_agent",
+        "type": "Agent",
+        "label": "Progress Email Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699e7b2cb314849254ccc1a1",
+        "agent_type": "independent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "tools": ["gmail"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Lesson Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "tutor_coordinator" },
+      { "source": "tutor_coordinator", "target": "curriculum_agent" },
+      { "source": "tutor_coordinator", "target": "code_teaching_agent" },
+      { "source": "curriculum_agent", "target": "output_node" },
+      { "source": "code_teaching_agent", "target": "output_node" },
+      { "source": "input_node", "target": "progress_email_agent" },
+      { "source": "progress_email_agent", "target": "output_node" }
+    ]
+  }
+}

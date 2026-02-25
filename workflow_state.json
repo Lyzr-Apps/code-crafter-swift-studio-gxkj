@@ -1,0 +1,51 @@
+{
+  "agents": {
+    "tutor_coordinator": {
+      "agent_id": "699e7b1aa3d2e42e6173b25b",
+      "type": "manager",
+      "name": "Tutor Coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "managed_agents": [
+        "699e7af37a461c5875f33710",
+        "699e7af49ff614f6db8964c3"
+      ]
+    },
+    "curriculum_agent": {
+      "agent_id": "699e7af37a461c5875f33710",
+      "type": "sub-agent",
+      "name": "Curriculum Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95
+    },
+    "code_teaching_agent": {
+      "agent_id": "699e7af49ff614f6db8964c3",
+      "type": "sub-agent",
+      "name": "Code Teaching Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    "progress_email_agent": {
+      "agent_id": "699e7b2cb314849254ccc1a1",
+      "type": "independent",
+      "name": "Progress Email Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"]
+        }
+      ]
+    }
+  }
+}

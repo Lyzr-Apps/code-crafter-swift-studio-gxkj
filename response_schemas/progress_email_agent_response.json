@@ -1,0 +1,26 @@
+{
+  "agent_name": "Progress Email Agent",
+  "agent_id": "699e7b2cb314849254ccc1a1",
+  "description": "Composes and sends progress summary emails with lesson completions, key takeaways, resource links, and next steps via Gmail after user reviews the draft",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "email_sent": "boolean",
+      "recipient": "string",
+      "subject": "string",
+      "body_preview": "string",
+      "status_message": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "email_sent": false,
+      "recipient": "sample string",
+      "subject": "sample string",
+      "body_preview": "sample string",
+      "status_message": "sample string"
+    }
+  }
+}
